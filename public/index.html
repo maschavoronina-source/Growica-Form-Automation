@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growica Form Automation</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/ui.mjs"></script>
+<main>
+  <header>
+    <h1>Growica Form Automation</h1>
+  </header>
+  <form id="batch-form">
+    <div class="pair">
+      <label>Submission Type<select id="type" name="type">
+        <option>Domain</option><option>IP</option><option>URL</option>
+      </select></label>
+      <label>Threat Type<select name="threat" required>
+        <option value="" disabled selected>Select a threat type</option>
+        <option>Spam</option><option>Phishing</option><option>Malware</option>
+        <option>Botnet C&amp;C</option><option>Fraud / Scam</option><option>Other</option>
+      </select></label>
+    </div>
+    <label>Targets<textarea name="targets" rows="4" required aria-describedby="target-count target-check" placeholder="One target per line"></textarea></label>
+    <p class="hint" id="target-count">0 targets</p>
+    <p class="hint" id="target-check" hidden></p>
+    <label>Reason<textarea name="reason" rows="2" required maxlength="2000"></textarea></label>
+    <div>
+      <label for="attachment">Attachment <span class="hint">(optional)</span></label>
+      <div class="attachment-controls">
+        <div class="file-picker">
+          <span aria-hidden="true">Choose file</span>
+          <span id="filename" class="hint" aria-live="polite">No file chosen</span>
+          <input id="attachment" name="attachment" type="file" accept=".jpg,.jpeg,.png,.pdf" aria-describedby="attachment-hint">
+        </div>
+        <button id="remove-attachment" type="button" hidden>Remove attachment</button>
+      </div>
+    </div>
+    <p class="hint" id="attachment-hint">JPG, JPEG, PNG or PDF. Up to 2,000,000 bytes.</p>
+    <label class="check"><input name="terms" type="checkbox" required> I agree to the processing terms.</label>
+    <button type="submit" disabled>Start batch</button>
+    <p role="alert" id="form-error" hidden></p>
+  </form>
+  <section id="history" hidden>
+    <label>Batch history<select id="history-list"></select></label>
+  </section>
+  <section id="results" aria-labelledby="results-heading" hidden>
+    <h2 id="results-heading">Batch results</h2>
+    <p id="stats" class="hint" role="status"></p>
+    <table>
+      <thead><tr><th>Target</th><th>Status</th><th>Confirmation code / Error</th><th>Retry</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+</html>
